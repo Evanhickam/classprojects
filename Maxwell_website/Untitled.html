@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MaxWell Bodywork | Private &amp; Outcall Massage Therapy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* MaxWell Bodywork Palette: Warm Bone, Deep Espresso, Forest Green */
+      --bg-bone: #F5F1EA;
+      --bg-card: #EFE9DF;
+      --bg-white-soft: #FAF8F5;
+      --espresso: #2B1E16;
+      --espresso-muted: #5A4A40;
+      --forest: #2E4A3B;
+      --forest-hover: #22382C;
+      --border-subtle: rgba(43, 30, 22, 0.14);
+      --max-width: 1120px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-bone);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--espresso);
+    }
+
+    /* Outer Page Wrapper matching wireframe */
+    .wrapper {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Menu Bar */
+    .menu-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(245, 241, 234, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      text-decoration: none;
+      color: var(--espresso);
+      font-size: 0.92rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.45rem 0.85rem;
+      border: 1px solid transparent;
+      border-radius: 4px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+    }
+
+    .nav-links a.nav-book {
+      border-color: var(--forest);
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .nav-links a.nav-book:hover {
+      background-color: var(--forest);
+      color: var(--bg-bone);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border-subtle);
+      color: var(--espresso);
+      padding: 0.45rem 0.75rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Header & Centered Logo Area */
+    header.site-header {
+      padding: 3.5rem 1rem 2rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .logo-placeholder {
+      width: 100%;
+      max-width: 340px;
+      height: 220px;
+      margin: 0 auto;
+      border: 2px dashed var(--forest);
+      background-color: var(--bg-white-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      border-radius: 6px;
+    }
+
+    .logo- span.brand-temp {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--espresso);
+    }
+
+    .logo-placeholder span.sub-temp {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--forest);
+      margin-top: 0.35rem;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--forest);
+    }
+
+    .logo-placeholder small {
+      display: block;
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      color: var(--espresso-muted);
+    }
+
+    /* Hero Book Now Button directly beneath Header */
+    .hero-cta-wrap {
+      text-align: center;
+      padding: 1.75rem 0 2.75rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: var(--forest);
+      color: var(--bg-bone);
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.95rem 2.4rem;
+      border-radius: 4px;
+      border: 1px solid var(--forest);
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--forest-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      display: inline-block;
+      background-color: transparent;
+      color: var(--forest);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.75rem 1.6rem;
+      border-radius: 4px;
+      border: 1px solid var(--forest);
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--forest);
+      color: var(--bg-bone);
+    }
+
+    /* Main Content Sections */
+    section.content-section {
+      padding: 4rem 0;
+      border-top: 1px solid var(--border-subtle);
+      scroll-margin-top: 72px;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.75rem;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.3rem;
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .section-divider {
+      width: 48px;
+      height: 2px;
+      background-color: var(--forest);
+      margin: 0.75rem auto 1rem;
+    }
+
+    .section-header p {
+      color: var(--espresso-muted);
+      font-size: 0.98rem;
+    }
+
+    /* Booking Embed Placeholder */
+    .booking-box {
+      background-color: var(--bg-white-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 3rem 1.5rem;
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .booking-box p {
+      color: var(--espresso-muted);
+      margin-bottom: 1.5rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* Prices Grid */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .price-card {
+      background-color: var(--bg-white-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .price-card.featured {
+      border: 2px solid var(--forest);
+      background-color: var(--bg-card);
+    }
+
+    .price-card h3 {
+      font-size: 1.65rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .price-meta {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .price-amount {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: var(--espresso);
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .price-card p {
+      color: var(--espresso-muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Gift Cards Banner */
+    .gift-card-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2.75rem 2rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .gift-card-box h3 {
+      font-size: 1.9rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .gift-card-box p {
+      color: var(--espresso-muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .gift-card-visual {
+      background-color: var(--forest);
+      color: var(--bg-bone);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      border: 1px solid rgba(245, 241, 234, 0.25);
+    }
+
+    .gift-card-visual .gc-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.06em;
+      display: block;
+    }
+
+    .gift-card-visual .gc-sub {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.85;
+      margin-top: 0.35rem;
+      display: block;
+    }
+
+    /* About Section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-photo-placeholder {
+      background-color: var(--bg-card);
+      border: 1px dashed var(--forest);
+      border-radius: 8px;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--espresso-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      padding: 1.5rem;
+    }
+
+    .about-copy h3 {
+      font-size: 1.85rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .about-copy p {
+      color: var(--espresso-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* Contact Section */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 2.5rem;
+    }
+
+    .contact-details {
+      background-color: var(--bg-card);
+      padding: 2rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .contact-details h3 {
+      font-size: 1.65rem;
+      margin-bottom: 1rem;
+    }
+
+    .contact-item {
+      margin-bottom: 1.1rem;
+    }
+
+    .contact-item strong {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--forest);
+      margin-bottom: 0.15rem;
+    }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 0.35rem;
+    }
+
+    .form-group input,
+    .form-group textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      background-color: var(--bg-white-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--espresso);
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+    }
+
+    /* Compliance Section */
+    .compliance-box {
+      background-color: var(--bg-white-soft);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--forest);
+      border-radius: 6px;
+      padding: 2rem;
+    }
+
+    .compliance-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .compliance-box ul {
+      padding-left: 1.25rem;
+      color: var(--espresso-muted);
+    }
+
+    .compliance-box li {
+      margin-bottom: 0.65rem;
+    }
+
+    /* Footer matching wireframe */
+    footer.site-footer {
+      border-top: 1px solid var(--border-subtle);
+      background-color: var(--bg-card);
+      padding: 2.25rem 0;
+      margin-top: 2rem;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--espresso-muted);
+    }
+
+    footer .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1.25rem;
+      margin-bottom: 0.85rem;
+    }
+
+    footer .footer-links a {
+      color: var(--espresso);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    footer .footer-links a:hover {
+      color: var(--forest);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .nav-inner {
+        justify-content: space-between;
+      }
+
+      .mobile-toggle {
+        display: inline-block;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        width: 100%;
+        padding-top: 1rem;
+        gap: 0.5rem;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-inner {
+        flex-wrap: wrap;
+      }
+
+      .gift-card-box,
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header h2 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Menu Bar -->
+  <nav class="menu-bar" aria-label="Primary Navigation">
+    <div class="wrapper nav-inner">
+      <span class="serif" style="font-size: 1.2rem; font-weight: 700; display: none;" id="mobile-brand">MaxWell Bodywork</span>
+      <button class="mobile-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#book-now" class="nav-book">Book Now</a></li>
+        <li><a href="#prices">Prices</a></li>
+        <li><a href="#gift-cards">Gift Cards</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#compliance">Compliance</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrapper">
+    <!-- Header with Centered Logo Placeholder -->
+    <header class="site-header">
+      <img src="Logo1.png" alt="MaxWell Bodywork"
+		style="max-width: 340px; width: 100%; height: auto;" >
+    </header>
+
+    <!-- Primary Book Now CTA Button beneath Header -->
+    <div class="hero-cta-wrap">
+      <!-- Replace #book-now with your external Cal.com link if preferred -->
+      <a href="https://cal.com/evan-hickam-m2m8p3" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Now</a>
+		
+    </div>
+
+    <!-- Section 1: Book Now -->
+    <section id="book-now" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Appointments</span>
+        <h2>Reserve Your Session</h2>
+        <div class="section-divider"></div>
+        <p>Select your preferred session length and date to schedule your appointment.</p>
+      </div>
+      <div <!-- Cal inline embed code begins -->
+<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-60-minute"></div>
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "60-minute", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+
+  Cal.ns["60-minute"]("inline", {
+    elementOrSelector:"#my-cal-inline-60-minute",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "evan-hickam-m2m8p3/60-minute",
+  });
+
+  Cal.ns["60-minute"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  </script>
+  
+<!-- Cal inline embed code begins -->
+<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-90-minute"></div>
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "90-minute", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+
+  Cal.ns["90-minute"]("inline", {
+    elementOrSelector:"#my-cal-inline-90-minute",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "evan-hickam-m2m8p3/90-minute",
+  });
+
+  Cal.ns["90-minute"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+  </script>
+  
+		
+		
+<!-- Cal inline embed code ends -->
+<!-- Cal inline embed code ends -->
+      </div>
+    </section>
+
+    <!-- Section 2: Prices -->
+    <section id="prices" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Session Rates</span>
+        <h2>Services &amp; Pricing</h2>
+        <div class="section-divider"></div>
+        <p>Tailored therapeutic bodywork designed around recovery, tension relief, and lasting mobility.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>60-Minute Session</h3>
+            <div class="price-meta">Focused Relief</div>
+            <div class="price-amount">$165</div>
+            <p>Targeted bodywork addressing primary areas of muscular tension, stiffness, or acute stress. Includes travel fee for outcall appointments.</p>
+          </div>
+          <a href="#book-now" class="btn-outline">Select Session</a>
+        </div>
+
+        <div class="price-card featured">
+          <div>
+            <h3>90-Minute Session</h3>
+            <div class="price-meta">Most Popular &bull; Full Reset</div>
+            <div class="price-amount">$230</div>
+            <p>Comprehensive full-body therapeutic massage allowing ample time for deep tissue work, myofascial release, and nervous system recovery.</p>
+          </div>
+          <a href="#book-now" class="btn-primary">Select Session</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>120-Minute Session</h3>
+            <div class="price-meta">Extended Recovery</div>
+            <div class="price-amount">$300</div>
+            <p>Unrushed two-hour restorative bodywork combining deep structural release, assisted stretching, and complete relaxation.</p>
+          </div>
+          <a href="#book-now" class="btn-outline">Select Session</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Gift Cards -->
+    <section id="gift-cards" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Share Wellness</span>
+        <h2>Digital Gift Cards</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="gift-card-box">
+        <div>
+          <h3>Give the Gift of Restorative Bodywork</h3>
+          <p>Available in custom amounts or full session packages. Digital gift certificates are delivered immediately via email or scheduled for a special occasion.</p>
+          <a href="#" class="btn-primary">Purchase a Gift Card</a>
+        </div>
+        <div class="gift-card-visual">
+          <span class="gc-title">MAXWELL BODYWORK</span>
+          <span class="gc-sub">Official Gift Certificate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: About -->
+    <section id="about" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Practice &amp; Philosophy</span>
+        <h2>About MaxWell Bodywork</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="about-grid">
+        <div class="about-photo-placeholder">
+          [ Optional Portrait or Treatment Space Photo Placeholder ]
+        </div>
+        <div class="about-copy">
+          <h3>Grounded, Clinical &amp; Intuitive Care</h3>
+          <p>MaxWell Bodywork provides individualized massage therapy focused on relieving chronic tension, improving functional movement, and restoring physical balance.</p>
+          <p>Drawing on over two decades of hands-on therapeutic experience, every session is customized to your body's needs—blending deep tissue techniques, neuromuscular therapy, and restorative relaxation in a calm, unhurried environment.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Contact -->
+    <section id="contact" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Get in Touch</span>
+        <h2>Contact</h2>
+        <div class="section-divider"></div>
+        <p>Have questions about session options, outcall availability, or corporate wellness? Reach out directly.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-details">
+          <h3>Practice Information</h3>
+          <div class="contact-item">
+            <strong>Service Area</strong>
+            <span>Miami, FL &amp; Surrounding Areas (Outcall)</span>
+          </div>
+          <div class="contact-item">
+            <strong>Phone / Text</strong>
+            <span>(786) 516-1241</span>
+          </div>
+          <div class="contact-item">
+            <strong>Email</strong>
+            <span>evan.hickam@gmail.com</span>
+          </div>
+          <div class="contact-item">
+            <strong>Hours</strong>
+            <span>By Appointment Only</span>
+          </div>
+        </div>
+
+        <form class="contact-form" action="#" method="post">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="How can I help you?" required></textarea>
+          </div>
+          <div>
+            <button type="submit" class="btn-primary" style="cursor: pointer;">Send Message</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Section 6: Compliance -->
+    <section id="compliance" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Policies &amp; Licensing</span>
+        <h2>Compliance &amp; Client Policies</h2>
+        <div class="section-divider"></div>
+      </div>
+      <div class="compliance-box">
+        <h3>Professional Standards &amp; Practice Guidelines</h3>
+        <ul>
+          <li><strong>State Licensing:</strong> Licensed Massage Therapist in the State of Florida (License #MA00000). All services are strictly therapeutic and non-sexual in nature.</li>
+          <li><strong>Cancellation Policy:</strong> Please provide at least 24 hours' notice for rescheduling or cancellations to avoid a late cancellation fee.</li>
+          <li><strong>Health Intake &amp; Contraindications:</strong> A confidential health intake form is required prior to your first session to ensure safe, appropriate care.</li>
+          <li><strong>Privacy &amp; Confidentiality:</strong> Client health records and personal contact details are kept strictly confidential and are never shared or sold.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="wrapper">
+      <div class="footer-links">
+        <a href="#book-now">Book Now</a>
+        <a href="#prices">Prices</a>
+        <a href="#gift-cards">Gift Cards</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#compliance">Compliance</a>
+      </div>
+      <p>&copy; 2026 MaxWell Bodywork. All Rights Reserved. | FL License #MA00000</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    const mobileBrand = document.getElementById('mobile-brand');
+
+    function handleResize() {
+      if (window.innerWidth <= 768) {
+        mobileBrand.style.display = 'inline-block';
+      } else {
+        mobileBrand.style.display = 'none';
+        navLinks.classList.remove('open');
+      }
+    }
+
+    menuToggle.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close mobile menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    window.addEventListener('resize', handleResize);
+    handleResize();
+  </script>
+</body>
+</html>
