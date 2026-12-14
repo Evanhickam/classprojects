@@ -26,7 +26,7 @@
       margin: 0;
       padding: 0;
     }
-
+	  
     html {
       scroll-behavior: smooth;
     }
@@ -262,7 +262,7 @@
       border-radius: 8px;
       padding: 3rem 1.5rem;
       text-align: center;
-      max-width: 780px;
+      max-width: 100%;
       margin: 0 auto;
     }
 
@@ -589,17 +589,61 @@
       <a href="https://cal.com/evan-hickam-m2m8p3" target="_blank" rel="noopener noreferrer" class="btn-primary">Book Now</a>
 		
     </div>
+ 
+	<section id="prices" class="content-section">
+      <div class="section-header">
+        <span class="section-eyebrow">Session Rates</span>
+        <h2>Services &amp; Pricing</h2>
+        <div class="section-divider"></div>
+        <p>Tailored therapeutic bodywork designed around recovery, tension relief, and lasting mobility.Includes travel fee for outcall appointments. Parking fees not included.</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div>
+            <h3>60-Minute Session</h3>
+            <div class="price-meta">Executive Reset</div>
+            <div class="price-amount">$165</div>
+            <p>Targeted bodywork addressing primary areas of muscular tension, stiffness, or acute stress. </p>
+          </div>
+          <a href="#60session" class="btn-outline">Select Session</a>
+        </div>
 
-    <!-- Section 1: Book Now -->
-    <section id="book-now" class="content-section">
+        <div class="price-card featured">
+          <div>
+            <h3>90-Minute Session</h3>
+            <div class="price-meta">Most Popular &bull; Premier Experience</div>
+            <div class="price-amount">$230</div>
+            <p>Comprehensive full-body therapeutic massage allowing ample time for deep tissue work, myofascial release, and nervous system recovery.</p>
+          </div>
+          <a href="#90session" class="btn-primary">Select Session</a>
+        </div>
+
+        <div class="price-card">
+          <div>
+            <h3>120-Minute Session</h3>
+            <div class="price-meta">Comprehensive Recovery</div>
+            <div class="price-amount">$300</div>
+            <p>Unrushed two-hour restorative bodywork combining deep structural release, assisted stretching, and complete relaxation.</p>
+          </div>
+          <a href="#120session" class="btn-outline">Select Session</a>
+        </div>
+      </div>
+    </section>	   
+
+	 <section id="book-now" class="content-section">
       <div class="section-header">
         <span class="section-eyebrow">Appointments</span>
         <h2>Reserve Your Session</h2>
-        <div class="section-divider"></div>
+        
+		 <div class="section-divider"></div>
         <p>Select your preferred session length and date to schedule your appointment.</p>
-      </div>
-      <div <!-- Cal inline embed code begins -->
-<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-60-minute"></div>
+      </div> 
+	  
+	  
+	   <!-- Cal inline embed code begins -->
+
+<div id="60session" class="booking-box">		 
+<div id="my-cal-inline-60-minute" style="width:100%;min-height:600px;"></div>
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
 Cal("init", "60-minute", {origin:"https://app.cal.com"});
@@ -614,8 +658,12 @@ Cal.config.forwardQueryParams = true;
 
   Cal.ns["60-minute"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
   </script>
-  
-<!-- Cal inline embed code begins -->
+  </div>
+<!-- 2nd Cal inline embed code begins -->
+
+<div id="90session" class="booking-box">		 
+
+
 <div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-90-minute"></div>
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -630,55 +678,35 @@ Cal.config.forwardQueryParams = true;
   });
 
   Cal.ns["90-minute"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
-  </script>
+	</script> </div>
   
 		
-		
+<!-- Cal inline embed code begins -->
+		 
+	<div id="120session" class="booking-box">	 
+		 
+		 
+		 
+<div style="width:100%;height:100%;overflow:scroll" id="my-cal-inline-120-minute-comprehensive"></div>
+<script type="text/javascript">
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+Cal("init", "120-minute-comprehensive", {origin:"https://app.cal.com"});
+Cal.config = Cal.config || {};
+Cal.config.forwardQueryParams = true;
+
+  Cal.ns["120-minute-comprehensive"]("inline", {
+    elementOrSelector:"#my-cal-inline-120-minute-comprehensive",
+    config: {"layout":"month_view","useSlotsViewOnSmallScreen":"true"},
+    calLink: "evan-hickam-m2m8p3/120-minute-comprehensive",
+  });
+
+  Cal.ns["120-minute-comprehensive"]("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
+		</script> </div>
+  <!-- Cal inline embed code ends -->
 <!-- Cal inline embed code ends -->
-<!-- Cal inline embed code ends -->
-      </div>
-    </section>
+       
 
-    <!-- Section 2: Prices -->
-    <section id="prices" class="content-section">
-      <div class="section-header">
-        <span class="section-eyebrow">Session Rates</span>
-        <h2>Services &amp; Pricing</h2>
-        <div class="section-divider"></div>
-        <p>Tailored therapeutic bodywork designed around recovery, tension relief, and lasting mobility.</p>
-      </div>
-      <div class="pricing-grid">
-        <div class="price-card">
-          <div>
-            <h3>60-Minute Session</h3>
-            <div class="price-meta">Focused Relief</div>
-            <div class="price-amount">$165</div>
-            <p>Targeted bodywork addressing primary areas of muscular tension, stiffness, or acute stress. Includes travel fee for outcall appointments.</p>
-          </div>
-          <a href="#book-now" class="btn-outline">Select Session</a>
-        </div>
-
-        <div class="price-card featured">
-          <div>
-            <h3>90-Minute Session</h3>
-            <div class="price-meta">Most Popular &bull; Full Reset</div>
-            <div class="price-amount">$230</div>
-            <p>Comprehensive full-body therapeutic massage allowing ample time for deep tissue work, myofascial release, and nervous system recovery.</p>
-          </div>
-          <a href="#book-now" class="btn-primary">Select Session</a>
-        </div>
-
-        <div class="price-card">
-          <div>
-            <h3>120-Minute Session</h3>
-            <div class="price-meta">Extended Recovery</div>
-            <div class="price-amount">$300</div>
-            <p>Unrushed two-hour restorative bodywork combining deep structural release, assisted stretching, and complete relaxation.</p>
-          </div>
-          <a href="#book-now" class="btn-outline">Select Session</a>
-        </div>
-      </div>
-    </section>
+    
 
     <!-- Section 3: Gift Cards -->
     <section id="gift-cards" class="content-section">
@@ -690,7 +718,7 @@ Cal.config.forwardQueryParams = true;
       <div class="gift-card-box">
         <div>
           <h3>Give the Gift of Restorative Bodywork</h3>
-          <p>Available in custom amounts or full session packages. Digital gift certificates are delivered immediately via email or scheduled for a special occasion.</p>
+          <p>Available in custom amounts or full session packages. Digital gift cards are delivered withing 24 hours of purchase via email or scheduled for a special occasion. Physical cards are also available upon request </p>
           <a href="#" class="btn-primary">Purchase a Gift Card</a>
         </div>
         <div class="gift-card-visual">
@@ -778,14 +806,22 @@ Cal.config.forwardQueryParams = true;
       <div class="compliance-box">
         <h3>Professional Standards &amp; Practice Guidelines</h3>
         <ul>
-          <li><strong>State Licensing:</strong> Licensed Massage Therapist in the State of Florida (License #MA00000). All services are strictly therapeutic and non-sexual in nature.</li>
-          <li><strong>Cancellation Policy:</strong> Please provide at least 24 hours' notice for rescheduling or cancellations to avoid a late cancellation fee.</li>
-          <li><strong>Health Intake &amp; Contraindications:</strong> A confidential health intake form is required prior to your first session to ensure safe, appropriate care.</li>
+          <li><strong>State Licensing:</strong> Licensed Massage Therapist in the State of Florida (License #MA86066). All services are strictly therapeutic and non-sexual in nature.</li>
+          <li><strong>Cancellation Policy:</strong> Please provide at least 24 hours' notice for cancellations to avoid a late cancellation fee (deposit will be forfeited).  For late reschedules, the deposit will be held over and applied to the next appointment.  </li>
+          <li><strong>Health Intake &amp; Contraindications:</strong> A confidential health intake form is required prior to your first session to ensure safe, appropriate care.
+			  
+	<li><strong>Health Intake &amp; Contraindications:</strong> A confidential health intake form is required prior to your first session to ensure safe, appropriate care.
+            <ul>
+              <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSeamQV1gZ2NiOm_Eg-Mzh5Ra4-lgwckbEg1fYogVsnz9iB95A/viewform" target="_blank" rel="noopener noreferrer">Client Health In-take Form</a></li>
+            </ul>
+          </li>
+			
+			</li>
           <li><strong>Privacy &amp; Confidentiality:</strong> Client health records and personal contact details are kept strictly confidential and are never shared or sold.</li>
+			
         </ul>
       </div>
-    </section>
-  </div>
+     
 
   <!-- Footer -->
   <footer class="site-footer">
